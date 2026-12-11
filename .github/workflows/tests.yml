@@ -434,7 +434,16 @@ jobs:
           curl --fail --location --retry 3 "$BINDING_URL" \
             --output "$RUNNER_TEMP/simpledelphible.zip"
           mkdir -p simpledelphible
-          unzip -q "$RUNNER_TEMP/simpledelphible.zip" -d "$RUNNER_TEMP/lazble-binding"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            pwsh -NoLogo -NoProfile -NonInteractive -Command '
+              $ErrorActionPreference = "Stop"
+              $archive = Join-Path $env:RUNNER_TEMP "simpledelphible.zip"
+              $destination = Join-Path $env:RUNNER_TEMP "lazble-binding"
+              Expand-Archive -LiteralPath $archive -DestinationPath $destination
+            '
+          else
+            unzip -q "$RUNNER_TEMP/simpledelphible.zip" -d "$RUNNER_TEMP/lazble-binding"
+          fi
           mv "$RUNNER_TEMP"/lazble-binding/*/* simpledelphible/
 
       - name: Check out PLAIN fixture sources
