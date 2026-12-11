@@ -36,7 +36,7 @@ The main types are:
 ## Dependencies and native libraries
 
 Use Free Pascal 3.2.2 or later and, for LCL components, Lazarus. LazBle
-requires [SimpleDelphiBLE 1.4.0](https://github.com/simpleble/simpledelphible/releases/tag/v1.4.0),
+requires [SimpleDelphiBLE 1.4.0](https://github.com/simpleble/simpledelphible/releases/tag/v1.4.0) or later,
 supplied separately from LazBle. Use its sources and native runtime from the
 same distribution.
 
